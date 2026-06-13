@@ -1,0 +1,56 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>PriceTracker — мониторинг Wildberries</title>
+    <link rel="stylesheet" href="{{ url_for('static', filename='style.css') }}">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0-beta3/css/all.min.css">
+</head>
+<body>
+    <div class="container">
+        <div style="text-align: center; margin-bottom: 30px;">
+            <h1><i class="fas fa-chart-line" style="color: #3b82f6;"></i> PriceTracker</h1>
+            <p style="font-size: 1.2rem; color: #334155;">Умный мониторинг цен на Wildberries/Ozon с прогнозом и Telegram‑уведомлениями</p>
+        </div>
+
+        <div class="card" style="background: linear-gradient(105deg, #eff6ff 0%, #ffffff 100%);">
+            <div style="display: flex; flex-wrap: wrap; gap: 30px; align-items: center; justify-content: space-between;">
+                <div>
+                    <h3><i class="fas fa-magic"></i> Как это работает?</h3>
+                    <ul style="list-style: none; margin-top: 12px;">
+                        <li><i class="fas fa-link" style="color:#3b82f6;"></i> 1. Вставьте ссылку на товар WB/ozon</li>
+                        <li><i class="fas fa-chart-simple"></i> 2. Мы будем отслеживать цену каждый день</li>
+                        <li><i class="fas fa-brain"></i> 3. Нейросеть предскажет цену на завтра</li>
+                        <li><i class="fab fa-telegram"></i> 4. Получайте уведомления при снижении цены</li>
+                    </ul>
+                </div>
+                <div style="background: white; border-radius: 24px; padding: 15px;">
+                    <canvas id="demoChart" width="250" height="150" style="max-width: 280px;"></canvas>
+                    <p style="font-size:0.7rem; text-align:center;">📈 Пример графика динамики</p>
+                </div>
+            </div>
+        </div>
+
+        <div style="display: flex; gap: 20px; justify-content: center; margin: 35px 0;">
+            <a href="/login" class="btn" style="padding: 14px 32px;"><i class="fas fa-sign-in-alt"></i> Войти</a>
+            <a href="/register" class="btn" style="background: #10b981; box-shadow: none;">📝 Регистрация</a>
+        </div>
+
+        <div class="stats-row" style="justify-content: center; gap: 30px;">
+            <div class="stat-card"><div class="stat-label">Автоматических проверок</div><div class="stat-value">24/7</div></div>
+            <div class="stat-card"><div class="stat-label">Точность прогноза</div><div class="stat-value">~50%</div></div>
+            <div class="stat-card"><div class="stat-label">Пользователей</div><div class="stat-value">~1</div></div>
+        </div>
+    </div>
+    <script src="https://cdn.jsdelivr.net/npm/chart.js"></script>
+    <script>
+        const ctx = document.getElementById('demoChart').getContext('2d');
+        new Chart(ctx, {
+            type: 'line',
+            data: { labels: ['Пн','Вт','Ср','Чт','Пт','Сб'], datasets: [{ label: 'Цена', data: [1550,1520,1490,1480,1510,1495], borderColor: '#3b82f6', tension: 0.2, fill: false }] },
+            options: { responsive: true, maintainAspectRatio: true, plugins: { legend: { display: false } } }
+        });
+    </script>
+</body>
+</html>

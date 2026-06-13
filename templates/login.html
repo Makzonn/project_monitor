@@ -1,0 +1,67 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+    <meta charset="UTF-8">
+    <title>Вход — PriceTracker</title>
+    <link rel="stylesheet" href="{{ url_for('static', filename='style.css') }}">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0-beta3/css/all.min.css">
+</head>
+<body>
+    <div class="container" style="max-width: 500px;">
+        <div style="text-align: center;">
+            <i class="fas fa-chart-line" style="font-size: 2.5rem; color: #3b82f6;"></i>
+            <h2>Добро пожаловать</h2>
+        </div>
+
+        <div class="tabs">
+            <button class="tab-btn active" data-tab="login-tab"><i class="fas fa-key"></i> Вход</button>
+            <button class="tab-btn" data-tab="register-tab"><i class="fas fa-user-plus"></i> Регистрация</button>
+        </div>
+
+        <!-- Форма входа -->
+        <div id="login-tab" class="tab-content active">
+            <form method="POST" action="/login">
+                <div style="margin: 15px 0;">
+                    <i class="fas fa-user"></i>
+                    <input type="text" name="username" placeholder="Логин" required style="width: 100%; margin-top: 8px;">
+                </div>
+                <div style="margin: 15px 0;">
+                    <i class="fas fa-lock"></i>
+                    <input type="password" name="password" placeholder="Пароль" required style="width: 100%; margin-top: 8px;">
+                </div>
+                <button type="submit" style="width: 100%;"><i class="fas fa-sign-in-alt"></i> Войти</button>
+            </form>
+        </div>
+
+        <!-- Форма регистрации -->
+        <div id="register-tab" class="tab-content">
+            <form method="POST" action="/register">
+                <div style="margin: 15px 0;">
+                    <i class="fas fa-user"></i>
+                    <input type="text" name="username" placeholder="Новый логин" required style="width: 100%;">
+                </div>
+                <div style="margin: 15px 0;">
+                    <i class="fas fa-lock"></i>
+                    <input type="password" name="password" placeholder="Пароль" required style="width: 100%;">
+                </div>
+                <button type="submit" style="width: 100%; background: #10b981;"><i class="fas fa-check-circle"></i> Зарегистрироваться</button>
+            </form>
+        </div>
+        <p style="margin-top: 25px; text-align: center; font-size: 0.8rem;"><a href="/">← На главную</a></p>
+    </div>
+
+    <script>
+        const tabsBtns = document.querySelectorAll('.tab-btn');
+        const tabsContents = document.querySelectorAll('.tab-content');
+        tabsBtns.forEach(btn => {
+            btn.addEventListener('click', () => {
+                const tabId = btn.getAttribute('data-tab');
+                tabsBtns.forEach(b => b.classList.remove('active'));
+                tabsContents.forEach(c => c.classList.remove('active'));
+                btn.classList.add('active');
+                document.getElementById(tabId).classList.add('active');
+            });
+        });
+    </script>
+</body>
+</html>

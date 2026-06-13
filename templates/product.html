@@ -1,0 +1,107 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>График цены</title>
+
+    <link rel="stylesheet" href="{{ url_for('static', filename='style.css') }}">
+
+    <script src="https://cdn.jsdelivr.net/npm/chart.js"></script>
+</head>
+<body>
+
+    <div class="container">
+
+        <h2>📈 Динамика цены</h2>
+
+        <p>
+            <a href="{{ product.url }}" target="_blank">
+                Открыть товар
+            </a>
+        </p>
+
+        <canvas id="priceChart" width="400" height="200"></canvas>
+
+        {% if forecast %}
+            <div class="forecast">
+                🤖 Нейросеть предсказывает цену на завтра:
+                <strong>{{ forecast }} ₽</strong>
+            </div>
+        {% else %}
+            <div class="forecast">
+                ⚠️ Недостаточно данных для предсказания
+                (нужно минимум 3 замера).
+            </div>
+        {% endif %}
+
+        <a href="/profile" class="btn">← Назад</a>
+
+    </div>
+
+    <!-- JSON данные -->
+    <script id="chart-data" type="application/json">
+    {
+        "dates": {{ dates | tojson }},
+        "prices": {{ prices | tojson }}
+    }
+    </script>
+
+    <!-- Chart -->
+    <script>
+        // Получаем JSON из script
+        const chartData = JSON.parse(
+            document.getElementById('chart-data').textContent
+        );
+
+        const dates = chartData.dates;
+        const prices = chartData.prices;
+
+        // Canvas
+        const ctx = document
+            .getElementById('priceChart')
+            .getContext('2d');
+
+        // График
+        new Chart(ctx, {
+            type: 'line',
+
+            data: {
+                labels: dates,
+
+                datasets: [{
+                    label: 'Цена (₽)',
+                    data: prices,
+
+                    borderColor: 'rgb(75, 192, 192)',
+                    backgroundColor: 'rgba(75, 192, 192, 0.2)',
+
+                    tension: 0.1,
+                    fill: true
+                }]
+            },
+
+            options: {
+                responsive: true,
+
+                plugins: {
+                    tooltip: {
+                        callbacks: {
+                            label: function(context) {
+                                return context.raw + ' ₽';
+                            }
+                        }
+                    }
+                },
+
+                scales: {
+                    y: {
+                        beginAtZero: false
+                    }
+                }
+            }
+        });
+    </script>
+
+</body>
+</html>

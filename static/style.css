@@ -1,0 +1,302 @@
+/* static/style.css */
+@import url('https://fonts.googleapis.com/css2?family=Inter:opsz,wght@14..32,400;14..32,500;14..32,600&display=swap');
+
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+}
+
+body {
+    font-family: 'Inter', system-ui, -apple-system, sans-serif;
+    background: linear-gradient(135deg, #f5f7fa 0%, #e9eef5 100%);
+    margin: 0;
+    padding: 24px;
+    min-height: 100vh;
+}
+
+.container {
+    max-width: 1200px;
+    margin: 0 auto;
+    background: rgba(255,255,255,0.95);
+    backdrop-filter: blur(2px);
+    border-radius: 32px;
+    padding: 28px 32px;
+    box-shadow: 0 20px 35px -12px rgba(0,0,0,0.1);
+    transition: all 0.2s ease;
+}
+
+/* Типографика */
+h1, h2, h3 {
+    font-weight: 600;
+    color: #0f172a;
+    letter-spacing: -0.01em;
+}
+
+h1 { font-size: 2.2rem; margin-bottom: 0.5rem; }
+h2 { font-size: 1.8rem; margin-bottom: 1rem; border-left: 5px solid #3b82f6; padding-left: 1rem; }
+h3 { font-size: 1.3rem; margin-bottom: 0.75rem; display: flex; align-items: center; gap: 0.5rem; }
+
+/* Кнопки и поля ввода */
+input, button, .btn {
+    padding: 12px 20px;
+    border-radius: 60px;
+    font-size: 1rem;
+    font-family: inherit;
+    transition: all 0.2s ease;
+}
+
+input {
+    border: 1.5px solid #e2e8f0;
+    background: #fff;
+    outline: none;
+}
+
+input:focus {
+    border-color: #3b82f6;
+    box-shadow: 0 0 0 3px rgba(59,130,246,0.2);
+}
+
+button, .btn {
+    background: linear-gradient(95deg, #3b82f6 0%, #2563eb 100%);
+    color: white;
+    border: none;
+    cursor: pointer;
+    font-weight: 500;
+    box-shadow: 0 2px 6px rgba(0,0,0,0.05);
+}
+
+button:hover, .btn:hover {
+    transform: translateY(-2px);
+    box-shadow: 0 8px 18px rgba(37,99,235,0.3);
+    background: linear-gradient(95deg, #2563eb 0%, #1d4ed8 100%);
+}
+
+/* Карточки */
+.card {
+    background: #ffffff;
+    border-radius: 28px;
+    padding: 20px 24px;
+    margin: 24px 0;
+    box-shadow: 0 5px 15px rgba(0,0,0,0.03);
+    border: 1px solid #f0f2f5;
+    transition: all 0.2s;
+}
+
+.card:hover {
+    border-color: #e0e7ff;
+    box-shadow: 0 12px 24px -12px rgba(0,0,0,0.1);
+}
+
+/* Список товаров (карточки товаров) */
+.product-grid {
+    display: flex;
+    flex-direction: column;
+    gap: 12px;
+    margin-top: 16px;
+}
+
+.product-item {
+    background: #f9fafb;
+    border-radius: 20px;
+    padding: 16px 18px;
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    flex-wrap: wrap;
+    transition: 0.1s;
+    border: 1px solid #edf2f7;
+}
+
+.product-info {
+    flex: 2;
+    min-width: 200px;
+}
+
+.product-url {
+    font-weight: 500;
+    color: #1e293b;
+    text-decoration: none;
+    font-size: 0.95rem;
+    word-break: break-all;
+}
+
+.product-url:hover {
+    color: #3b82f6;
+    text-decoration: underline;
+}
+
+.product-meta {
+    display: flex;
+    gap: 20px;
+    align-items: baseline;
+    margin-top: 6px;
+    font-size: 0.85rem;
+    color: #475569;
+}
+
+.price {
+    font-weight: 700;
+    font-size: 1.2rem;
+    color: #0f172a;
+}
+
+.price-change {
+    font-size: 0.85rem;
+    font-weight: 500;
+    padding: 2px 8px;
+    border-radius: 30px;
+    background: #eef2ff;
+}
+
+.price-change.up { color: #10b981; background: #d1fae5; }
+.price-change.down { color: #ef4444; background: #fee2e2; }
+
+.product-actions {
+    display: flex;
+    gap: 12px;
+    align-items: center;
+}
+
+.btn-small {
+    padding: 6px 14px;
+    font-size: 0.85rem;
+    background: white;
+    color: #1f2937;
+    border: 1px solid #cbd5e1;
+    box-shadow: none;
+}
+
+.btn-small:hover {
+    background: #f1f5f9;
+    transform: translateY(-1px);
+}
+
+.delete {
+    color: #ef4444;
+    font-weight: bold;
+    font-size: 1.3rem;
+    text-decoration: none;
+    background: none;
+    padding: 0 8px;
+}
+
+.delete:hover {
+    color: #b91c1c;
+    transform: scale(1.1);
+}
+
+/* Прогноз и уведомления */
+.forecast {
+    background: linear-gradient(115deg, #e0f2fe 0%, #bae6fd 100%);
+    padding: 18px;
+    border-radius: 28px;
+    margin: 24px 0;
+    text-align: center;
+    font-weight: 500;
+    font-size: 1.1rem;
+    border-left: 5px solid #0284c7;
+}
+
+.stats-row {
+    display: flex;
+    gap: 20px;
+    flex-wrap: wrap;
+    justify-content: space-between;
+    margin: 20px 0;
+    background: #f8fafc;
+    border-radius: 24px;
+    padding: 16px 20px;
+}
+
+.stat-card {
+    text-align: center;
+    flex: 1;
+}
+
+.stat-label {
+    font-size: 0.8rem;
+    text-transform: uppercase;
+    color: #475569;
+    letter-spacing: 0.5px;
+}
+
+.stat-value {
+    font-size: 1.6rem;
+    font-weight: 700;
+    color: #0f172a;
+}
+
+/* Таблица истории */
+.history-table {
+    width: 100%;
+    border-collapse: collapse;
+    margin: 20px 0;
+    font-size: 0.9rem;
+}
+
+.history-table th, .history-table td {
+    padding: 12px 8px;
+    text-align: left;
+    border-bottom: 1px solid #e2e8f0;
+}
+
+.history-table th {
+    font-weight: 600;
+    color: #334155;
+}
+
+/* Canvas график */
+canvas {
+    max-width: 100%;
+    background: #ffffff;
+    border-radius: 24px;
+    padding: 12px;
+    box-shadow: 0 2px 8px rgba(0,0,0,0.02);
+    margin: 20px 0;
+}
+
+/* Табы (login) */
+.tabs {
+    display: flex;
+    gap: 8px;
+    margin-bottom: 24px;
+    border-bottom: 1px solid #e2e8f0;
+}
+
+.tab-btn {
+    background: none;
+    color: #334155;
+    box-shadow: none;
+    border-radius: 40px;
+    padding: 8px 20px;
+    font-weight: 500;
+}
+
+.tab-btn.active {
+    background: #3b82f6;
+    color: white;
+}
+
+.tab-content {
+    display: none;
+    animation: fade 0.2s ease;
+}
+
+.tab-content.active {
+    display: block;
+}
+
+@keyframes fade {
+    from { opacity: 0; transform: translateY(5px);}
+    to { opacity: 1; transform: translateY(0);}
+}
+
+/* Адаптив */
+@media (max-width: 700px) {
+    .container { padding: 20px; }
+    .product-item { flex-direction: column; align-items: flex-start; gap: 12px; }
+    .product-actions { width: 100%; justify-content: flex-end; }
+    .stats-row { flex-direction: column; gap: 12px; }
+    h1 { font-size: 1.7rem; }
+}

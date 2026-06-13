@@ -1,0 +1,72 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+    <meta charset="UTF-8">
+    <title>Мои товары — PriceTracker</title>
+    <link rel="stylesheet" href="{{ url_for('static', filename='style.css') }}">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0-beta3/css/all.min.css">
+</head>
+<body>
+<div class="container">
+    <div style="display: flex; justify-content: space-between; align-items: center; flex-wrap: wrap;">
+        <h2><i class="fas fa-user-circle"></i> Привет, {{ user.username }}!</h2>
+        <a href="/logout" class="btn-small" style="background:#ef4444; color:white;"><i class="fas fa-sign-out-alt"></i> Выйти</a>
+    </div>
+
+    <!-- Telegram привязка -->
+    <div class="card">
+        <h3><i class="fab fa-telegram"></i> Привязать Telegram</h3>
+        <form method="POST" action="/profile">
+            <div style="display: flex; gap: 12px; flex-wrap: wrap;">
+                <input type="text" name="telegram_id" placeholder="Ваш Telegram ID (число)" value="{{ user.telegram_id or '' }}" style="flex:2;">
+                <button type="submit"><i class="fas fa-save"></i> Сохранить</button>
+            </div>
+            <small><i class="fas fa-info-circle"></i> Как узнать ID? Напишите <strong>@userinfobot</strong> в Telegram.</small>
+        </form>
+    </div>
+
+    <!-- Добавление товара -->
+    <div class="card">
+        <h3><i class="fas fa-plus-circle"></i> Добавить товар Wildberries/Ozon</h3>
+        <form method="POST" action="/profile">
+            <div style="display: flex; gap: 12px; flex-wrap: wrap;">
+                <input type="text" name="product_url" placeholder="https://www.wildberries.ru/catalog/..." style="flex:3;">
+                <button type="submit"><i class="fas fa-search"></i> Отслеживать</button>
+            </div>
+            <small>Пример: https://www.wildberries.ru/catalog/12345678/detail.aspx</small>
+        </form>
+    </div>
+
+    <!-- Список товаров -->
+    <div class="card">
+        <h3><i class="fas fa-boxes"></i> Мои товары ({{ products|length }})</h3>
+        {% if products %}
+        <div class="product-grid">
+            {% for p in products %}
+            <div class="product-item">
+                <div class="product-info">
+                    <a href="/product/{{ p.id }}" class="product-url">{{ p.url[:60] }}{% if p.url|length > 60 %}…{% endif %}</a>
+                    <div class="product-meta">
+                        <span class="price">{{ p.last_price or '—' }} ₽</span>
+                        {% if p.price_change %}
+                        <span class="price-change {{ 'up' if p.price_change > 0 else 'down' }}">
+                            {% if p.price_change > 0 %}▲{% else %}▼{% endif %} {{ p.price_change|abs }}%
+                        </span>
+                        {% endif %}
+                        <span><i class="far fa-clock"></i> {{ p.updated_at or 'недавно' }}</span>
+                    </div>
+                </div>
+                <div class="product-actions">
+                    <a href="/product/{{ p.id }}" class="btn-small"><i class="fas fa-chart-line"></i> График</a>
+                    <a href="/delete_product/{{ p.id }}" class="delete" onclick="return confirm('Удалить товар?');"><i class="fas fa-trash-alt"></i></a>
+                </div>
+            </div>
+            {% endfor %}
+        </div>
+        {% else %}
+        <p style="color: #64748b;"><i class="fas fa-inbox"></i> Пока нет товаров. Добавьте первый через форму выше.</p>
+        {% endif %}
+    </div>
+</div>
+</body>
+</html>
